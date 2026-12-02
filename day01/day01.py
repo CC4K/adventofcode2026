@@ -27,11 +27,10 @@ def three_least_common_product(occurrences):
     return answer
 
 if __name__ == "__main__":
-    input = "input.txt"
-    # input = "input-small.txt"
+    # input_file = "day01/input-small.txt"
+    input_file = "day01/input.txt"
 
-    occurrences = get_occurrences(input)
+    occurrences = get_occurrences(input_file)
 
     print(three_most_common_product(occurrences))
     print(three_least_common_product(occurrences))
-
