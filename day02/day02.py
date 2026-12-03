@@ -42,7 +42,7 @@ def reorder(waypoints, start):
     ordered = start * waypoints.count(start)
 
     other_colours = [colour for colour in vals if colour != start and colour in waypoints] # colours that aren't start
-    print("colours = "+str(other_colours))
+    # print("colours = "+str(other_colours))
     other_colours.sort(key=lambda color: dist(start, color), reverse=True) # sort from longest distance to shortest
 
     for colour in other_colours:
@@ -52,28 +52,27 @@ def reorder(waypoints, start):
 
 
 if __name__ == "__main__":
-    input_file = "day02/input.txt"
-    input = get_input_from_file(input_file)
+    # input_file = "day02/input.txt"
+    # input = get_input_from_file(input_file)
     
     #-------------------
     # part 1
     #-------------------
     start_color = 'r'
-    # input = "obbvb" # 16
+    input = "obbvb" # 16
     # input = "roygbv" # 11
     # input = "vbgyor" # 30
     # input = "vvvvvv" # 35
     
-    # print(total_dist(input, start_color))
+    print(total_dist(input, start_color))
     
     #-------------------
     # part 2
     #-------------------
     start_color = 'r'
-    # input = "rybryb" # rrbbyy, 32
+    input = "rybryb" # rrbbyy, 32
     # input = "vrvbvg" # rvvvbg, 33
     # input = "groovyyoyo" # rvgyyyoooo, 55
     # input = "roygbvroygbvroygbv" # rrrvvvbbbgggyyyooo, 103
     
     print(total_dist(reorder(input, start_color), start_color))
-
