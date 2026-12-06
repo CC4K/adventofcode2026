@@ -41,11 +41,14 @@ def count_grid_aligned_squares(map):
 
 
 if __name__ == "__main__":
+    #-------------------
+    # inputs
+    #-------------------
     # input_file = "day03/input.txt"
-    
+    input_file = "day03/input-small-01.txt" # 5 squares
+
+
     #-------------------
     # part 1
     #-------------------
-    input_file = "day03/input-small-01.txt" # 5 squares
-    
     print(count_grid_aligned_squares(get_input_from_file(input_file)))

@@ -31,13 +31,17 @@ def shortest_repeat_length(barcode):
 
 
 if __name__ == "__main__":
+    #-------------------
+    # inputs
+    #-------------------
     input_file = "day04/input.txt"
-    
+    # input_file = "day04/input-small-01.txt"
+    # input_file = "day04/input-small-02.txt"
+
+
     #-------------------
     # part 1
     #-------------------
-    # input_file = "day04/input-small-01.txt"
-
     # colors: r, g, b, v, o, y, ?
     
     # rgbrgbrgbr    => smallest repeat of size 3 'rgb'
@@ -62,8 +66,6 @@ if __name__ == "__main__":
     #-------------------
     # part 2
     #-------------------
-    # input_file = "day04/input-small-02.txt"
-    
     barcode = get_input_from_file(input_file).replace("\n", "")
     
     total_instructions = 0
