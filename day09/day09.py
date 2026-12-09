@@ -10,23 +10,41 @@ if __name__ == "__main__":
     # inputs
     #-------------------
     # input_file = "day09/input.txt"
-    input_file = "day09/input-small01.txt"
-    # input_file = "day09/input-small02.txt"
+    input_file = "day09/input-small.txt"
 
 
     #-------------------
     # part 1
     #-------------------
-    # detect corners and set them up with ┌,┐,┘,└
-    # detect where 2 neighbours refuse connections -> set a path the the other 2 neighbours
-    # detect where 2 neighbours want to connect -> set a path to the other 2 neighbours
-    
-    # detect corners:
-    # 1. obviously corners of the map
-    # 2. where the initial map has 2/3/4 neighbours and there is obviously a corner
     map = get_input_from_file(input_file)
-    print(map)
+    # ..........
+    # .│.┌..│...
+    # ..│....─..
+    # ...└.┌─..┘
+    # └...█...─.
+    # .....─...│
+    # ..┐█└..│..
+    # │.........
+    # ..││..─.─.
+    # ..........
 
+    # ┌┐┌─.....┐
+    # │││┌..│└..
+    # ..││┌┘└─..
+    # ...└┘┌─..┘
+    # └..┐█└..─┐
+    # ┌..┘┌─.┌┐│
+    # │┌┐█└..│││
+    # │││┌...┘└┘
+    # ││││..───┐
+    # └┘└┘└────┘
+    
+    # completely possible by just looking at every open space and counting how many open/closed neighbours.
+    # 2 open neighbours implies 2 closed neighbours
+    # 2 closed neighbours implies 2 open neighbours
+    # walls and borders count as closed neighbours
+    print(map)
+    # TODO
 
 
     #-------------------

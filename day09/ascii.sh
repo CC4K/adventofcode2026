@@ -17,9 +17,9 @@ for file in "$SCRIPT_DIR"/*.txt; do
     if [[ -f "$file" ]]; then
         # replace characters in the file with sed
         sed -i 's/L/└/g; s/J/┘/g; s/F/┌/g; s/7/┐/g; s/-/─/g; s/|/│/g; s/#/█/g' "$file"
-        echo "Processed $(basename "$(dirname "$file")")/$(basename "$file")"
+        echo "./ascii $(basename "$(dirname "$file")")/$(basename "$file")"
     else
-        echo "No .txt files found in $SCRIPT_DIR"
+        echo "No .txt files in $SCRIPT_DIR"
     fi
 done
 
