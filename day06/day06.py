@@ -9,8 +9,8 @@ if __name__ == "__main__":
     #-------------------
     # inputs
     #-------------------
-    input_file = "day06/input.txt"
-    # input_file = "day06/input-small.txt"
+    # input_file = "day06/input.txt"
+    input_file = "day06/input-small.txt"
 
 
     #-------------------

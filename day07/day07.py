@@ -40,8 +40,8 @@ if __name__ == "__main__":
     #-------------------
     # inputs
     #-------------------
-    input_file = "day07/input.txt"
-    # input_file = "day07/input-small.txt"
+    # input_file = "day07/input.txt"
+    input_file = "day07/input-small.txt"
 
 
     #-------------------
