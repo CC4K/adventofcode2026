@@ -6,12 +6,31 @@ def get_input_from_file(filename):
     return file.read().strip()
 
 
+def run_instructions(instructions: str, initial_acc: int):
+    acc = initial_acc
+    # run instructions on acc
+    for instruction in instructions:
+        # check for if condition
+        if "if" in instruction:
+            parts = instruction.split(" if ")
+            condition = parts[1] # acc < 460
+            if eval(condition):
+                operation = parts[0] # acc = acc + 48
+                expression = operation.split("=")[1].strip() # acc + 48
+                acc = eval(expression.replace("acc", str(acc)))
+        else:
+            operation = instruction # acc = acc + 513
+            expression = operation.split("=")[1].strip() # acc + 513
+            acc = eval(expression.replace("acc", str(acc)))
+    return acc
+
+
 if __name__ == "__main__":
     #-------------------
     # inputs
     #-------------------
-    input_file = "day11/input.txt"
-    # input_file = "day11/input-small.txt"
+    # input_file = "day11/input.txt"
+    input_file = "day11/input-small.txt"
 
 
     #-------------------
@@ -31,26 +50,12 @@ if __name__ == "__main__":
     # acc = 4769 - acc if acc < 2385
     # acc = acc + -359
 
-    # initialize acc to researched item (pi = 2026)
-    acc = 2026
-    # run instructions on acc
-    for instruction in instructions:
-        # check for if condition
-        if "if" in instruction:
-            parts = instruction.split(" if ")
-            condition = parts[1] # acc < 460
-            if eval(condition):
-                operation = parts[0] # acc = acc + 48
-                expression = operation.split("=")[1].strip() # acc + 48
-                acc = eval(expression.replace("acc", str(acc)))
-        else:
-            operation = instruction # acc = acc + 513
-            expression = operation.split("=")[1].strip() # acc + 513
-            acc = eval(expression.replace("acc", str(acc)))
+    acc = run_instructions(instructions, 2026)
     print(f"acc = {acc}") # acc = 3545
 
 
     #-------------------
     # part 2
     #-------------------
+    # WTF it's harder than it looks since there are exponential branchings
 
